@@ -1,14 +1,47 @@
-# Índice de evidencias
+# Índice de evidencias — Fase III
 
-Las capturas originales se conservan fuera del repositorio por ahora; este índice no implica que hayan sido cargadas.
+Capturas del proceso de implementación y validación del pipeline. Los nombres corresponden a los archivos cargados en el repositorio.
 
-| Evidencia | Contenido |
-|---|---|
-| 01 | Historial de integración continua |
-| 02 | Resumen de ejecución exitosa |
-| 03 | 11 pruebas aprobadas |
-| 04 | 14 pruebas aprobadas y validación SHA-256 |
-| 05 | Pipeline CI/CD exitoso, ejecución #6 |
-| INC-001 | Capturas del fallo de Health Check y diagnóstico |
+## Evidencia 01 — Primera ejecución de integración continua
 
-Los registros y artefactos se consultan en [GitHub Actions](https://github.com/madelgadom/Fase2/actions). Se recomienda conservar copias locales de los archivos descargados.
+![Primera ejecución de integración continua](capturas/01_integracion_continua.png)
+
+## Evidencia 02 — Historial del pipeline
+
+![Historial del pipeline](capturas/02_historial_pipeline.png)
+
+## Evidencia 03 — Resumen de ejecución
+
+![Resumen de ejecución](capturas/03_resumen_ejecucion.png)
+
+## Evidencia 04 — Pruebas automatizadas (11 casos)
+
+![Pruebas automatizadas (11 casos)](capturas/04_pruebas_automatizadas.png)
+
+## Evidencia 05 — Versionado e integridad (14 casos)
+
+![Versionado e integridad (14 casos)](capturas/05_versionado_integridad.png.png)
+
+## Evidencia 06 — Despliegue fallido
+
+![Despliegue fallido](capturas/06_despliegue_fallido.png.png)
+
+## Evidencia 07 — Error de Health Check
+
+![Error de Health Check](capturas/07_error_health_check.png)
+
+## Evidencia 08 — Pipeline CI/CD exitoso
+
+![Pipeline CI/CD exitoso](capturas/08_pipeline_cicd_exitoso.png)
+
+## Evidencia 09 — Health Check: primer intento con error de conexión; segundo intento con API activa
+
+![Health Check: primer intento con error de conexión; segundo intento con API activa](capturas/09_health_check_exitoso.png)
+
+## Evidencia 10 — Predicción HTTP: SPAM, confianza estimada 83.28 %
+
+![Predicción HTTP: SPAM, confianza estimada 83.28 %](capturas/10_prediccion_http_exitosa.png)
+
+## Artefactos
+
+Consultar la [ejecución #6](https://github.com/madelgadom/Fase2/actions/runs/46173978848) para descargar los reportes y registros. La carpeta [artefactos](artefactos/) está destinada a conservar copias revisadas.
