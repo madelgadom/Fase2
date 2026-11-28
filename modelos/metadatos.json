@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "algoritmo": "Multinomial Naive Bayes",
+  "representacion": "TF-IDF",
+  "conjunto_datos": "SMS Spam Collection",
+  "idioma_principal": "inglés",
+  "evaluacion": {
+    "fuente": "README.md (Fase II; resultados históricos, no recalculados)",
+    "proporcion_prueba": 0.2,
+    "accuracy": 0.974,
+    "precision": 1,
+    "recall": 0.8054,
+    "f1": 0.8922
+  },
+  "artefactos": [
+    {
+      "archivo": "modelos/modelo_spam.joblib",
+      "bytes": 160839,
+      "sha256": "31600e3c30790cbb6f2d121d269c52f6ece7bbce9a78affbdf8d66d5a6817ba5",
+      "git_blob": "32cb324c63653f66e1d77572dd6e76044da7df8f"
+    },
+    {
+      "archivo": "modelos/vectorizador_tfidf.joblib",
+      "bytes": 190693,
+      "sha256": "b79ccdde7a8654046ffe5ef1499eaedd3ee2bfc1f038c8d4cbcfc2494b2f5812",
+      "git_blob": "0abf3f05b623cd3ab3adc5dcf9ea347c8335e220"
+    }
+  ]
+}
