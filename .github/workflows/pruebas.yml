@@ -1,4 +1,4 @@
-name: Integración continua - Detector SPAM
+name: CI-CD - Detector SPAM
 
 on:
   push:
@@ -34,3 +34,48 @@ jobs:
         with:
           name: resultados-pruebas
           path: resultados-pruebas.xml
+
+  despliegue_simulado:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker
+        run: |
+          docker build -t detector-spam-ia:${GITHUB_SHA} .
+          mkdir -p evidencias
+          docker image inspect detector-spam-ia:${GITHUB_SHA} > evidencias/imagen.json
+
+      - name: Levantar contenedor
+        run: docker run -d --name detector-spam -p 127.0.0.1:8080:8080 detector-spam-ia:${GITHUB_SHA}
+
+      - name: Validar estado de la aplicación
+        run: |
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused --max-time 5 http://127.0.0.1:8080/ | tee evidencias/estado.json
+          python -c 'import json; assert json.load(open("evidencias/estado.json"))["estado"] == "activo"'
+          echo "Health Check exitoso"
+
+      - name: Validar predicción HTTP
+        run: |
+          curl --fail --silent --show-error --max-time 15 -H 'Content-Type: application/json' -d '{"mensaje":"Congratulations! You won a free prize!"}' http://127.0.0.1:8080/predecir | tee evidencias/prediccion.json
+          python -c 'import json; r=json.load(open("evidencias/prediccion.json")); assert isinstance(r["clasificacion"], str) and r["clasificacion"]; assert 0 <= r["confianza"] <= 100'
+          echo "Prueba HTTP de predicción exitosa"
+
+      - name: Guardar registros del contenedor
+        if: always()
+        run: |
+          mkdir -p evidencias
+          docker logs detector-spam > evidencias/contenedor.log 2>&1 || true
+
+      - name: Guardar evidencias del despliegue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-despliegue
+          path: evidencias/
+
+      - name: Eliminar contenedor temporal
+        if: always()
+        run: docker rm -f detector-spam || true
