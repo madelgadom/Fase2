@@ -128,3 +128,44 @@ El porcentaje de confianza corresponde a la probabilidad estimada por el clasifi
 Proyecto desarrollado como parte de la Fase II de la asignatura Gestión de Proyectos de Inteligencia Artificial de la Maestría en Inteligencia Artificial.
 
 El objetivo es demostrar la integración de componentes de software, la contenerización mediante Docker, la validación funcional y la documentación de una solución basada en Inteligencia Artificial.
+
+## Fase III — Automatización MLOps y CI/CD
+
+La Fase III amplía la solución original mediante pruebas automatizadas, trazabilidad de artefactos y despliegue temporal con Docker en GitHub Actions. El desarrollo se realiza en la rama `fase3-mlops`.
+
+### Pipeline
+
+```mermaid
+flowchart LR
+ A[GitHub] --> B[Pytest]
+ B -->|Éxito| C[Docker]
+ C --> D[Health Check]
+ D --> E[Predicción HTTP]
+ E --> F[Evidencias]
+```
+
+### Resultados verificados
+
+- 14 pruebas automatizadas aprobadas (5 API, 6 modelo y datos de entrada, 3 versionado).
+- Modelo y vectorizador registrados como versión 1.0.0, con validación SHA-256.
+- [Ejecución CI/CD #6](https://github.com/madelgadom/Fase2/actions/runs/46173978848) exitosa en 71 segundos, con dos jobs y dos artefactos.
+- Incidente de Health Check corregido mediante espera activa y control de errores.
+
+### Ejecutar pruebas localmente
+
+```bash
+git clone --branch fase3-mlops https://github.com/madelgadom/Fase2.git
+cd Fase2
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/ -v
+```
+
+### Documentación de la Fase III
+
+- [Pipeline MLOps](documentacion/pipeline_mlops.md)
+- [Bitácora de cambios e incidencias](documentacion/bitacora_cambios.md)
+- [Índice de evidencias](documentacion/evidencias/README.md)
+- [Metadatos del modelo](modelos/metadatos.json)
+- [Workflow CI/CD](.github/workflows/pruebas.yml)
+
+El despliegue es simulado y temporal. Las métricas de evaluación de la Fase II se conservan como resultados históricos; las pruebas de la Fase III no representan una nueva evaluación predictiva ni un reentrenamiento.
