@@ -1,0 +1,36 @@
+name: Integración continua - Detector SPAM
+
+on:
+  push:
+    branches: [fase3-mlops, main]
+  pull_request:
+    branches: [fase3-mlops, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Ejecutar pruebas automatizadas
+        run: python -m pytest tests/ -v --junitxml=resultados-pruebas.xml
+
+      - name: Guardar evidencia de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-pruebas
+          path: resultados-pruebas.xml
